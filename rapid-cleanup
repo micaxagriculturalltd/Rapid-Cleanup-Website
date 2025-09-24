@@ -1,0 +1,195 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Phone, Droplets, Leaf, Shield, Users, FileText, Newspaper, Search } from "lucide-react";
+import { motion } from "framer-motion";
+import { useState } from "react";
+
+export default function OilSpillCleanupSite() {
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
+
+  const blogPosts = [
+    { title: "5 Steps for Immediate Oil Spill Response", excerpt: "Quick guidelines to minimize damage during the critical first hours of an oil spill.", category: "Oil Spill" },
+    { title: "Eco-Friendly Chemical Neutralization", excerpt: "How modern techniques are making chemical spill cleanup safer for the environment.", category: "Chemical" },
+    { title: "Community Preparedness", excerpt: "Building resilience in local communities to respond effectively to spill emergencies.", category: "Community" },
+  ];
+
+  const filteredPosts = blogPosts.filter(
+    (post) =>
+      (category === "All" || post.category === category) &&
+      post.title.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div className="min-h-screen bg-white text-gray-900">
+      {/* Navigation */}
+      <nav className="flex justify-between items-center px-6 py-4 shadow-md bg-white sticky top-0 z-50">
+        <h1 className="text-xl font-bold text-blue-800">OilClean Pro</h1>
+        <ul className="hidden md:flex gap-6 font-medium">
+          <li><a href="#home" className="hover:text-green-600">Home</a></li>
+          <li><a href="#about" className="hover:text-green-600">About</a></li>
+          <li><a href="#services" className="hover:text-green-600">Services</a></li>
+          <li><a href="#projects" className="hover:text-green-600">Projects</a></li>
+          <li><a href="#blog" className="hover:text-green-600">Blog</a></li>
+          <li><a href="#contact" className="hover:text-green-600">Contact</a></li>
+        </ul>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="bg-gradient-to-r from-blue-800 to-green-600 text-white py-20 px-6 text-center">
+        <motion.h1
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-4xl md:text-6xl font-bold mb-4"
+        >
+          Rapid Oil & Gas Spillage Cleaning Services
+        </motion.h1>
+        <p className="text-lg md:text-xl mb-6 max-w-2xl mx-auto">
+          Protecting the environment and communities with fast, professional, and safe cleanup solutions.
+        </p>
+        <Button size="lg" className="bg-yellow-400 text-black hover:bg-yellow-300">
+          Call Emergency Hotline
+        </Button>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-16 px-6 max-w-6xl mx-auto">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold mb-4">About Us</h2>
+          <Users className="w-12 h-12 text-green-600 mx-auto mb-4" />
+          <p className="max-w-3xl mx-auto">
+            OilClean Pro is dedicated to safeguarding the environment and public health through rapid oil and chemical spill response. Our certified team uses state-of-the-art equipment and globally recognized standards to deliver reliable cleanup and restoration services.
+          </p>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-16 px-6 max-w-6xl mx-auto">
+        <h2 className="text-3xl font-bold text-center mb-12">Our Services</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          <Card className="shadow-lg rounded-2xl">
+            <CardContent className="p-6 text-center">
+              <Droplets className="w-12 h-12 mx-auto text-blue-600 mb-4" />
+              <h3 className="font-semibold text-xl mb-2">Oil Spill Response</h3>
+              <p>Immediate containment and removal of oil spills to minimize environmental impact.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-lg rounded-2xl">
+            <CardContent className="p-6 text-center">
+              <Leaf className="w-12 h-12 mx-auto text-green-600 mb-4" />
+              <h3 className="font-semibold text-xl mb-2">Chemical Spill Cleanup</h3>
+              <p>Safe handling and disposal of hazardous chemical spills in industrial and marine settings.</p>
+            </CardContent>
+          </Card>
+
+          <Card className="shadow-lg rounded-2xl">
+            <CardContent className="p-6 text-center">
+              <Shield className="w-12 h-12 mx-auto text-gray-700 mb-4" />
+              <h3 className="font-semibold text-xl mb-2">Environmental Protection</h3>
+              <p>Comprehensive restoration services to rehabilitate affected ecosystems and prevent future risks.</p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="bg-gray-50 py-16 px-6">
+        <div className="max-w-6xl mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-12">Our Projects</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <Card className="shadow-md rounded-2xl">
+              <CardContent className="p-6">
+                <FileText className="w-10 h-10 text-blue-700 mb-4" />
+                <h3 className="font-semibold text-lg mb-2">Marine Oil Spill Response</h3>
+                <p>Successfully contained and cleaned a large-scale marine oil spill, restoring coastal ecosystems.</p>
+              </CardContent>
+            </Card>
+            <Card className="shadow-md rounded-2xl">
+              <CardContent className="p-6">
+                <FileText className="w-10 h-10 text-green-700 mb-4" />
+                <h3 className="font-semibold text-lg mb-2">Industrial Chemical Cleanup</h3>
+                <p>Handled hazardous chemical leaks in an industrial facility with zero environmental casualties.</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Blog Section */}
+      <section id="blog" className="py-16 px-6 max-w-6xl mx-auto">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold mb-4">Latest News & Insights</h2>
+          <Newspaper className="w-12 h-12 text-blue-600 mx-auto mb-4" />
+          <p className="max-w-3xl mx-auto">
+            Stay updated with the latest developments in oil spill response, environmental protection, and sustainable practices.
+          </p>
+        </div>
+
+        {/* Search and Filters */}
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
+          <div className="relative w-full md:w-1/2">
+            <Input
+              type="text"
+              placeholder="Search blog posts..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-10"
+            />
+            <Search className="w-5 h-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500" />
+          </div>
+          <select
+            className="border rounded-lg p-2"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            <option value="All">All Categories</option>
+            <option value="Oil Spill">Oil Spill</option>
+            <option value="Chemical">Chemical</option>
+            <option value="Community">Community</option>
+          </select>
+        </div>
+
+        {/* Blog Grid */}
+        <div className="grid md:grid-cols-3 gap-8">
+          {filteredPosts.map((post, index) => (
+            <Card key={index} className="shadow-md rounded-2xl flex flex-col justify-between">
+              <CardContent className="p-6">
+                <h3 className="font-semibold text-lg mb-2">{post.title}</h3>
+                <p className="mb-4">{post.excerpt}</p>
+                <Button size="sm" className="bg-blue-700 hover:bg-blue-600">Read More</Button>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="bg-gray-100 py-16 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-6">Contact Us</h2>
+          <p className="mb-6">We’re available 24/7 for emergency response and consultations.</p>
+          <div className="flex flex-col md:flex-row justify-center gap-6">
+            <div className="flex items-center gap-2">
+              <Phone className="text-green-700" />
+              <span className="font-medium">+1 (555) 123-4567</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="font-medium">info@oilcleanpro.com</span>
+            </div>
+          </div>
+          <Button size="lg" className="mt-8 bg-blue-700 hover:bg-blue-600">
+            Request a Consultation
+          </Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-gray-300 py-6 text-center">
+        <p>© {new Date().getFullYear()} OilClean Pro. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
